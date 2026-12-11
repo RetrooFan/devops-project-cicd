@@ -1,0 +1,20 @@
+inputs:
+  ENV_NAME:
+    required: true
+  ENABLED_APPLY_VALUE:
+    required: false
+
+runs:
+  using: "composite"
+  steps:
+    - name: Show config
+      shell: bash
+      env:
+        ENV_NAME: ${{ inputs.ENV_NAME }}
+        ENABLED_APPLY_VALUE: ${{ inputs.ENABLED_APPLY_VALUE }}
+      run: |
+        echo
+        echo "ENV_NAME: '$ENV_NAME'"
+        echo "EVENT_NAME: '${{ github.event_name }}'"
+        [[ -n $ENABLED_APPLY_VALUE ]] && echo "ENABLED_APPLY: '$ENABLED_APPLY_VALUE'"
+        echo
