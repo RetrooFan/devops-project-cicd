@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       ENV_NAME: ${{ steps.set-ENV_NAME.outputs.ENV_NAME }}
+
     steps:
       - id: set-ENV_NAME
         run: |

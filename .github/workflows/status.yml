@@ -8,6 +8,7 @@ jobs:
   status:
     runs-on: ubuntu-latest
     if: always()
+
     steps:
       - name: Check all jobs status
         run: |
