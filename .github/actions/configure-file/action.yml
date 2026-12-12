@@ -1,0 +1,24 @@
+inputs:
+  FILE_NAME:
+    required: true
+  TERRAFORM_DIRECTORY:
+    required: true
+  VALUES:
+    required: true
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: Configure '${{ inputs.FILE_NAME }}' file
+      shell: bash
+      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      env:
+        FILE_NAME: ${{ inputs.FILE_NAME }}
+        VALUES: ${{ inputs.VALUES }}
+      run: |
+        cp $FILE_NAME.example $FILE_NAME
+        for key in $(echo "$VALUES" | jq -r 'keys[]'); do
+          value=$(echo "$VALUES" | jq -r ".$key")
+          sed -i "s/\"$key\"/\"$value\"/g" $FILE_NAME
+        done
