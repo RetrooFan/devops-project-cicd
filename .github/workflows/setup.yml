@@ -11,7 +11,8 @@ jobs:
       ENV_NAME: ${{ steps.set-ENV_NAME.outputs.ENV_NAME }}
 
     steps:
-      - id: set-ENV_NAME
+      - name: Set ENV_NAME
+        id: set-ENV_NAME
         run: |
           if [[ ("${{ github.event_name }}" == "pull_request" && "${{ github.base_ref }}" == "prod") ||
                 ("${{ github.event_name }}" == "push"         && "${{ github.ref_name }}" == "prod") ||
