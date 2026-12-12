@@ -17,8 +17,8 @@ runs:
         FILE_NAME: ${{ inputs.FILE_NAME }}
         VALUES: ${{ inputs.VALUES }}
       run: |
-        cp $FILE_NAME.example $FILE_NAME
+        cp "$FILE_NAME.example" "$FILE_NAME"
         for key in $(echo "$VALUES" | jq -r 'keys[]'); do
           value=$(echo "$VALUES" | jq -r ".$key")
-          sed -i "s/\"$key\"/\"$value\"/g" $FILE_NAME
+          sed -i "s/\"$key\"/\"$value\"/g" "$FILE_NAME"
         done
