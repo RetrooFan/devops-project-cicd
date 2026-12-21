@@ -1,0 +1,54 @@
+inputs:
+  TERRAFORM_DIRECTORY:
+    required: true
+    type: string
+  ARTIFACT_NAME:
+    required: true
+    type: string
+  PLAN_ENCRYPTION_KEY:
+    required: true
+    type: string
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: Download Encrypted Plan Artifact
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ inputs.ARTIFACT_NAME }}
+        path: ${{ inputs.TERRAFORM_DIRECTORY }}
+
+    - name: Decrypt Plan
+      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      env:
+        PLAN_ENCRYPTION_KEY: ${{ inputs.PLAN_ENCRYPTION_KEY }}
+      shell: bash
+      run: |
+        gpg --batch --yes --passphrase "$PLAN_ENCRYPTION_KEY" -d tfplan.gpg > tfplan
+        rm -f tfplan.gpg
+
+    - name: Terraform Apply
+      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      shell: bash
+      run: terraform apply tfplan
+
+    - name: Delete Encrypted Plan Artifact
+      uses: actions/github-script@v8
+      env:
+        ARTIFACT_NAME: ${{ inputs.ARTIFACT_NAME }}
+      with:
+        script: |
+          const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            run_id: context.runId,
+          });
+          const match = artifacts.data.artifacts.find(a => a.name === process.env.ARTIFACT_NAME);
+          if (match) {
+            await github.rest.actions.deleteArtifact({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              artifact_id: match.id,
+            });
+          }
