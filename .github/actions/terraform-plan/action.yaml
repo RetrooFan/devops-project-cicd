@@ -11,16 +11,16 @@ runs:
       uses: hashicorp/setup-terraform@v4
 
     - name: Terraform Format
-      shell: bash
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      shell: bash
       run: terraform fmt -check -recursive
 
     - name: Terraform Init
-      shell: bash
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      shell: bash
       run: terraform init
 
     - name: Terraform Plan
-      shell: bash
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      shell: bash
       run: terraform plan -out=tfplan

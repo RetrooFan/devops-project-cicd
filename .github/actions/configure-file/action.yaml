@@ -14,11 +14,11 @@ runs:
 
   steps:
     - name: Configure '${{ inputs.FILE_NAME }}' file
-      shell: bash
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
       env:
         FILE_NAME: ${{ inputs.FILE_NAME }}
         VALUES: ${{ inputs.VALUES }}
+      shell: bash
       run: |
         cp "$FILE_NAME.example" "$FILE_NAME"
         for key in $(echo "$VALUES" | jq -r 'keys[]'); do

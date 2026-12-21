@@ -11,10 +11,10 @@ runs:
 
   steps:
     - name: Show config
-      shell: bash
       env:
         ENV_NAME: ${{ inputs.ENV_NAME }}
         ENABLED_APPLY_VALUE: ${{ inputs.ENABLED_APPLY_VALUE }}
+      shell: bash
       run: |
         echo
         echo "ENV_NAME: '$ENV_NAME'"
