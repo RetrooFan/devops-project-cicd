@@ -10,7 +10,7 @@ inputs:
     type: string
   SAVE_ARTIFACT:
     required: true
-    type: boolean
+    type: string
 
 runs:
   using: "composite"
@@ -23,7 +23,7 @@ runs:
 
     - name: Encrypt Plan
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
-      if: inputs.SAVE_ARTIFACT == true
+      if: inputs.SAVE_ARTIFACT == 'true'
       env:
         PLAN_ENCRYPTION_KEY: ${{ inputs.PLAN_ENCRYPTION_KEY }}
       shell: bash
@@ -33,7 +33,7 @@ runs:
 
     - name: Upload Encrypted Plan Artifact
       uses: actions/upload-artifact@v6
-      if: inputs.SAVE_ARTIFACT == true
+      if: inputs.SAVE_ARTIFACT == 'true'
       with:
         name: ${{ inputs.ARTIFACT_NAME }}
         path: ${{ inputs.TERRAFORM_DIRECTORY }}/tfplan.gpg
