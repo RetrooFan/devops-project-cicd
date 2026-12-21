@@ -1,8 +1,10 @@
 inputs:
   ENV_NAME:
     required: true
+    type: string
   ENABLED_APPLY_VALUE:
     required: false
+    type: boolean
 
 runs:
   using: "composite"

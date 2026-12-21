@@ -1,10 +1,13 @@
 inputs:
   FILE_NAME:
     required: true
+    type: string
   TERRAFORM_DIRECTORY:
     required: true
+    type: string
   VALUES:
     required: true
+    type: string
 
 runs:
   using: "composite"
