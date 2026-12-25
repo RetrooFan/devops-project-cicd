@@ -19,20 +19,6 @@ runs:
         name: ${{ inputs.ARTIFACT_NAME }}
         path: ${{ inputs.TERRAFORM_DIRECTORY }}
 
-    - name: Decrypt Plan
-      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
-      env:
-        PLAN_ENCRYPTION_KEY: ${{ inputs.PLAN_ENCRYPTION_KEY }}
-      shell: bash
-      run: |
-        gpg --batch --yes --passphrase "$PLAN_ENCRYPTION_KEY" -d tfplan.gpg > tfplan
-        rm -f tfplan.gpg
-
-    - name: Terraform Apply
-      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
-      shell: bash
-      run: terraform apply tfplan
-
     - name: Delete Encrypted Plan Artifact
       uses: actions/github-script@v8
       env:
@@ -52,3 +38,17 @@ runs:
               artifact_id: match.id,
             });
           }
+
+    - name: Decrypt Plan
+      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      env:
+        PLAN_ENCRYPTION_KEY: ${{ inputs.PLAN_ENCRYPTION_KEY }}
+      shell: bash
+      run: |
+        gpg --batch --yes --passphrase "$PLAN_ENCRYPTION_KEY" -d tfplan.gpg > tfplan
+        rm -f tfplan.gpg
+
+    - name: Terraform Apply
+      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      shell: bash
+      run: terraform apply tfplan
