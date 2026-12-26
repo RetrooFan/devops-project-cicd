@@ -11,6 +11,15 @@ inputs:
   SAVE_ARTIFACT:
     required: true
     type: string
+  BUCKET_PROVIDER:
+    required: true
+    type: string
+  BUCKET_NAME:
+    required: true
+    type: string
+  PLAN_FILE_NAME:
+    required: true
+    type: string
 
 runs:
   using: "composite"
@@ -20,6 +29,18 @@ runs:
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
       shell: bash
       run: terraform plan -out=tfplan
+
+    - name: Upload Plan to S3
+      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      env:
+        BUCKET_PROVIDER: ${{ inputs.BUCKET_PROVIDER }}
+        BUCKET_NAME: ${{ inputs.BUCKET_NAME }}
+        PLAN_FILE_NAME: ${{ inputs.PLAN_FILE_NAME }}
+      shell: bash
+      run: |
+        if [[ "$BUCKET_PROVIDER" == "aws" ]]; then
+          aws s3 cp tfplan s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }}
+        fi
 
     - name: Encrypt Plan
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}

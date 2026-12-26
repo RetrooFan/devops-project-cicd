@@ -8,11 +8,33 @@ inputs:
   PLAN_ENCRYPTION_KEY:
     required: true
     type: string
+  BUCKET_PROVIDER:
+    required: true
+    type: string
+  BUCKET_NAME:
+    required: true
+    type: string
+  PLAN_FILE_NAME:
+    required: true
+    type: string
 
 runs:
   using: "composite"
 
   steps:
+    - name: Download And Remove Plan from S3
+      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      env:
+        BUCKET_PROVIDER: ${{ inputs.BUCKET_PROVIDER }}
+        BUCKET_NAME: ${{ inputs.BUCKET_NAME }}
+        PLAN_FILE_NAME: ${{ inputs.PLAN_FILE_NAME }}
+      shell: bash
+      run: |
+        if [[ "$BUCKET_PROVIDER" == "aws" ]]; then
+          aws s3 cp s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }} tfplan &&
+          aws s3 rm s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }}
+        fi
+
     - name: Download Encrypted Plan Artifact
       uses: actions/download-artifact@v7
       with:
