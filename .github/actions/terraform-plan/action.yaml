@@ -26,6 +26,7 @@ runs:
 
     - name: Upload Plan to S3
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
+      if: inputs.PLAN_FILE_NAME != ''
       env:
         BUCKET_PROVIDER: ${{ inputs.BUCKET_PROVIDER }}
         OCI_NAMESPACE: ${{ inputs.OCI_NAMESPACE }}
