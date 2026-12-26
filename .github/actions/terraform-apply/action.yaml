@@ -28,6 +28,9 @@ runs:
         PLAN_FILE_NAME: ${{ inputs.PLAN_FILE_NAME }}
       shell: bash
       run: |
+        if [[ -z "$PLAN_FILE_NAME" ]]; then
+          exit 1
+        fi
         if [[ "$BUCKET_PROVIDER" == "aws" ]]; then
           aws s3 cp s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }} tfplan &&
           aws s3 rm s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }}
