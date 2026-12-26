@@ -2,7 +2,7 @@ inputs:
   TERRAFORM_DIRECTORY:
     required: true
     type: string
-  BUCKET_PROVIDER:
+  PROVIDER:
     required: true
     type: string
   OCI_NAMESPACE:
@@ -28,14 +28,14 @@ runs:
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
       if: inputs.PLAN_FILE_NAME != ''
       env:
-        BUCKET_PROVIDER: ${{ inputs.BUCKET_PROVIDER }}
+        PROVIDER: ${{ inputs.PROVIDER }}
         OCI_NAMESPACE: ${{ inputs.OCI_NAMESPACE }}
         BUCKET_NAME: ${{ inputs.BUCKET_NAME }}
         PLAN_FILE_NAME: ${{ inputs.PLAN_FILE_NAME }}
       shell: bash
       run: |
-        if [[ "$BUCKET_PROVIDER" == "aws" ]]; then
+        if [[ "$PROVIDER" == "aws" ]]; then
           aws s3 cp tfplan s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }}
-        elif [[ "$BUCKET_PROVIDER" == "oci" ]]; then
+        elif [[ "$PROVIDER" == "oci" ]]; then
           oci os object put --namespace "$OCI_NAMESPACE" --bucket-name "$BUCKET_NAME" --file tfplan --name terraform-plans/${{ env.PLAN_FILE_NAME }} --force
         fi
