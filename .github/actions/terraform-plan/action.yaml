@@ -36,6 +36,10 @@ runs:
       run: |
         if [[ "$PROVIDER" == "aws" ]]; then
           aws s3 cp tfplan s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }}
+          exit 0
         elif [[ "$PROVIDER" == "oci" ]]; then
           oci os object put --namespace "$OCI_NAMESPACE" --bucket-name "$BUCKET_NAME" --file tfplan --name terraform-plans/${{ env.PLAN_FILE_NAME }} --force
+          exit 0
         fi
+
+        exit 1

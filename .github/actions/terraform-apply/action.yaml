@@ -31,13 +31,18 @@ runs:
         if [[ -z "$PLAN_FILE_NAME" ]]; then
           exit 1
         fi
+
         if [[ "$PROVIDER" == "aws" ]]; then
           aws s3 cp s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }} tfplan &&
           aws s3 rm s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }}
+          exit 0
         elif [[ "$PROVIDER" == "oci" ]]; then
           oci os object get --namespace "$OCI_NAMESPACE" --bucket-name "$BUCKET_NAME" --name terraform-plans/${{ env.PLAN_FILE_NAME }} --file tfplan
           oci os object delete --namespace "$OCI_NAMESPACE" --bucket-name "$BUCKET_NAME" --object-name terraform-plans/${{ env.PLAN_FILE_NAME }} --force
+          exit 0
         fi
+
+        exit 1
 
     - name: Terraform Apply
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
