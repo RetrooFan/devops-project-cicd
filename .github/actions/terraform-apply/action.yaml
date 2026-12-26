@@ -2,12 +2,6 @@ inputs:
   TERRAFORM_DIRECTORY:
     required: true
     type: string
-  ARTIFACT_NAME:
-    required: true
-    type: string
-  PLAN_ENCRYPTION_KEY:
-    required: true
-    type: string
   BUCKET_PROVIDER:
     required: true
     type: string
