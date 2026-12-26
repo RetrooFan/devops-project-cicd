@@ -41,22 +41,3 @@ runs:
         if [[ "$BUCKET_PROVIDER" == "aws" ]]; then
           aws s3 cp tfplan s3://${{ env.BUCKET_NAME }}/terraform-plans/${{ env.PLAN_FILE_NAME }}
         fi
-
-    - name: Encrypt Plan
-      working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
-      if: inputs.SAVE_ARTIFACT == 'true'
-      env:
-        PLAN_ENCRYPTION_KEY: ${{ inputs.PLAN_ENCRYPTION_KEY }}
-      shell: bash
-      run: |
-        gpg --batch --yes --passphrase "$PLAN_ENCRYPTION_KEY" --symmetric --cipher-algo AES256 -o tfplan.gpg tfplan
-        rm -f tfplan
-
-    - name: Upload Encrypted Plan Artifact
-      uses: actions/upload-artifact@v6
-      if: inputs.SAVE_ARTIFACT == 'true'
-      with:
-        name: ${{ inputs.ARTIFACT_NAME }}
-        path: ${{ inputs.TERRAFORM_DIRECTORY }}/tfplan.gpg
-        retention-days: 1
-        if-no-files-found: error
