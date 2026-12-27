@@ -1,18 +1,19 @@
 on:
   workflow_call:
-    outputs:
-      env_name:
-        value: ${{ jobs.setup.outputs.ENV_NAME }}
+    inputs:
+      needs_json:
+        required: true
+        type: string
 
 jobs:
   status:
     runs-on: ubuntu-latest
-    if: always()
 
     steps:
       - name: Check all jobs status
+        env:
+          NEEDS_JSON: ${{ inputs.needs_json }}
         run: |
-          if [[ "${{ contains(needs.*.result, 'failure') }}"   == "true" ||
-                "${{ contains(needs.*.result, 'cancelled') }}" == "true" ]]; then
+          if echo "$NEEDS_JSON" | grep -qE '"result":\s*"(failure|cancelled)"'; then
             exit 1
           fi
