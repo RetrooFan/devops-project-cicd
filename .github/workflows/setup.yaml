@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       ENV_NAME: ${{ steps.set-ENV_NAME.outputs.ENV_NAME }}
-
     steps:
       - name: Set ENV_NAME
         id: set-ENV_NAME

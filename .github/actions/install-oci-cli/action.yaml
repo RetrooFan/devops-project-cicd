@@ -1,6 +1,5 @@
 runs:
   using: "composite"
-
   steps:
     - name: Generate month for cache
       id: cache-date

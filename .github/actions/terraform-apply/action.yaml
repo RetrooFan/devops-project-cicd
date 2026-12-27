@@ -17,7 +17,6 @@ inputs:
 
 runs:
   using: "composite"
-
   steps:
     - name: Download And Remove Plan from S3
       working-directory: ${{ inputs.TERRAFORM_DIRECTORY }}
