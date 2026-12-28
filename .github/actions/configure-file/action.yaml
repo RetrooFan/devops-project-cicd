@@ -19,6 +19,10 @@ runs:
         VALUES: ${{ inputs.VALUES }}
       shell: bash
       run: |
+        if [[ -z "$VALUES" ]]; then
+          exit 1
+        fi
+
         cp "$FILE_NAME.example" "$FILE_NAME"
         for key in $(echo "$VALUES" | jq -r 'keys[]'); do
           value=$(echo "$VALUES" | jq -r ".$key")
